@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gallery photo placeholder">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="0.55" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.75" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.7" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#f8b4d0"/>
+  <rect width="800" height="800" fill="url(#s)" opacity="0.75"/>
+  <rect width="800" height="800" fill="url(#sun)"/>
+  <circle cx="590" cy="240" r="64" fill="#fff7ed" opacity="0.9"/>
+  <path d="M0 560 L180 380 L330 510 L470 420 L600 540 L800 400 L800 800 L0 800 Z" fill="#312e81" opacity="0.85"/>
+  <path d="M0 640 L210 490 L380 620 L560 550 L700 650 L800 590 L800 800 L0 800 Z" fill="#1e1b4b" opacity="0.9"/>
+</svg>

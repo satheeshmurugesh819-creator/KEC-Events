@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gallery photo placeholder">
+  <rect width="800" height="800" fill="#022c22"/>
+  <rect width="800" height="800" fill="url(#g)" opacity="0.85"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#059669"/>
+      <stop offset="1" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#d1fae5" stroke-opacity="0.5" stroke-width="5">
+    <line x1="0" y1="560" x2="800" y2="560"/>
+    <line x1="100" y1="560" x2="160" y2="480"/>
+    <line x1="200" y1="560" x2="260" y2="480"/>
+    <line x1="400" y1="560" x2="460" y2="480"/>
+    <line x1="620" y1="560" x2="680" y2="480"/>
+    <line x1="0" y1="600" x2="50" y2="520"/>
+    <line x1="300" y1="600" x2="350" y2="520"/>
+    <line x1="500" y1="600" x2="550" y2="520"/>
+    <line x1="740" y1="600" x2="790" y2="520"/>
+    <line x1="200" y1="640" x2="220" y2="560"/>
+    <line x1="560" y1="640" x2="580" y2="560"/>
+  </g>
+  <circle cx="400" cy="330" r="70" fill="#fef3c7" opacity="0.9"/>
+  <circle cx="400" cy="330" r="46" fill="#fbbf24"/>
+</svg>

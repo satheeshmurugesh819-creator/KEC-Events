@@ -1,0 +1,245 @@
+const PALETTE = ['1', '2', '3', '4', '5', '6'];
+
+function buildPhotos(album, captions) {
+  return captions.map((caption, index) => ({
+    id: `${album.id}-photo-${index + 1}`,
+    albumId: album.id,
+    eventId: album.eventId,
+    eventName: album.eventName,
+    category: album.category,
+    date: album.date,
+    venue: album.venue,
+    image: `/images/gallery/gallery-${PALETTE[index % PALETTE.length]}.svg`,
+    thumbnail: `/images/gallery/gallery-${PALETTE[index % PALETTE.length]}.svg`,
+    caption,
+    clubId: album.clubId,
+    featured: album.featured && index === 0,
+  }));
+}
+
+export const GALLERY_ALBUMS = [
+  {
+    id: 'gallery-tech-fest-2026',
+    eventId: 'kec-tech-fest',
+    eventName: 'KEC Tech Fest 2026',
+    category: 'Technical',
+    date: '15 October 2026',
+    venue: 'KEC Campus',
+    description:
+      'The flagship technical festival featuring project exhibitions, coding challenges and innovation showcases across the campus.',
+    image: '/images/events/technical.svg',
+    clubId: 'coding-club',
+    featured: true,
+  },
+  {
+    id: 'gallery-ai-ml-workshop',
+    eventId: 'ai-ml-workshop',
+    eventName: 'AI & ML Workshop',
+    category: 'Workshops',
+    date: '20 October 2026',
+    venue: 'Seminar Hall',
+    description:
+      'A hands-on session on machine learning fundamentals and real-world AI applications led by industry experts.',
+    image: '/images/events/workshops.svg',
+    clubId: 'ai-ml-club',
+    featured: false,
+  },
+  {
+    id: 'gallery-cultural-fest-2026',
+    eventId: 'kec-cultural-fest',
+    eventName: 'KEC Cultural Fest 2026',
+    category: 'Cultural',
+    date: '25 October 2026',
+    venue: 'College Auditorium',
+    description:
+      'A vibrant evening of music, dance, drama and talent performances by students from all departments.',
+    image: '/images/events/cultural.svg',
+    clubId: 'cultural-club',
+    featured: true,
+  },
+  {
+    id: 'gallery-inter-college-sports',
+    eventId: 'inter-college-sports-meet',
+    eventName: 'Inter College Sports Meet',
+    category: 'Sports',
+    date: '5 November 2026',
+    venue: 'College Ground',
+    description:
+      'The annual athletics and games meet open to college teams and rising student champions.',
+    image: '/images/events/sports.svg',
+    clubId: 'sports-club',
+    featured: false,
+  },
+  {
+    id: 'gallery-kec-hackathon-2026',
+    eventId: 'kec-hackathon',
+    eventName: 'KEC Hackathon 2026',
+    category: 'Hackathons',
+    date: '12 November 2026',
+    venue: 'Computer Lab',
+    description:
+      'An intensive one-day buildathon where teams solved real-world problems with code, creativity and late-night energy.',
+    image: '/images/events/hackathons.svg',
+    clubId: 'coding-club',
+    featured: false,
+  },
+  {
+    id: 'gallery-coding-club',
+    eventId: 'coding-bootcamp',
+    eventName: 'Coding Club Bootcamp',
+    category: 'Club Events',
+    date: '14 September 2026',
+    venue: 'Computer Lab',
+    description:
+      'An intensive problem-solving bootcamp for competitive programming enthusiasts organized by the Coding Club.',
+    image: '/images/events/technical.svg',
+    clubId: 'coding-club',
+    featured: false,
+  },
+  {
+    id: 'gallery-college-annual-fest',
+    eventId: 'clubs-fest-2026',
+    eventName: 'College Annual Fest',
+    category: 'College Fest',
+    date: '26 November 2026',
+    venue: 'Open Grounds',
+    description:
+      'All college clubs come together for recruitment, performances, food stalls and open house activities under one big tent.',
+    image: '/images/events/club.svg',
+    clubId: 'social-club',
+    featured: true,
+  },
+  {
+    id: 'gallery-photography-exhibition',
+    eventId: 'photography-exhibition',
+    eventName: 'Photography Exhibition',
+    category: 'Other',
+    date: '25 August 2026',
+    venue: 'Art Gallery',
+    description:
+      'Best student photographs captured across campus life, displayed at the university Art Gallery.',
+    image: '/images/events/other.svg',
+    clubId: 'photography-club',
+    featured: false,
+  },
+  {
+    id: 'gallery-robotics-workshop',
+    eventId: 'robotics-workshop',
+    eventName: 'Robotics Workshop',
+    category: 'Workshops',
+    date: '12 September 2026',
+    venue: 'Innovation Hub',
+    description:
+      'Students built their first autonomous bots in this guided hands-on robotics workshop at the Innovation Hub.',
+    image: '/images/events/workshops.svg',
+    clubId: 'robotics-club',
+    featured: false,
+  },
+  {
+    id: 'gallery-culture-night',
+    eventId: 'culture-night-2026',
+    eventName: 'Culture Night 2026',
+    category: 'Cultural',
+    date: '30 August 2026',
+    venue: 'College Auditorium',
+    description:
+      'A night of student performances celebrating the richness and diversity of campus culture.',
+    image: '/images/events/cultural.svg',
+    clubId: 'cultural-club',
+    featured: true,
+  },
+  {
+    id: 'gallery-annual-sports-day',
+    eventId: 'annual-sports-day',
+    eventName: 'Annual Sports Day',
+    category: 'Sports',
+    date: '22 August 2026',
+    venue: 'College Ground',
+    description:
+      'Annual sports day packed with track events, relays and inter-department team games under the sun.',
+    image: '/images/events/sports.svg',
+    clubId: 'sports-club',
+    featured: false,
+  },
+];
+
+export const GALLERY_PHOTOS = [
+  ...buildPhotos(GALLERY_ALBUMS[0], [
+    'Inauguration of KEC Tech Fest on the main stage',
+    'Project exhibition halls buzzing with visitors',
+    'Winners receiving their certificates',
+    'Innovation corner demo by student teams',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[1], [
+    'Hands-on machine learning exercises in progress',
+    'Guest speaker on AI fundamentals',
+    'Participants collaborating on model training',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[2], [
+    'Opening dance performance under the stage lights',
+    'The audience during the group singing round',
+    'Drama act from the theatre group',
+    'Cultural garba performance',
+    'Closing ceremony with the entire team on stage',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[3], [
+    'Athletes sprinting on the track',
+    'Relay handover during the final lap',
+    'Volleyball final at the evening session',
+    'Badminton matches in the indoor court',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[4], [
+    'Teams coding in the marathon round',
+    'Whiteboard strategy session between sprints',
+    'Judges reviewing solution demos',
+    'Midnight snack break for the hackers',
+    'Winners of the buildathon on stage',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[5], [
+    'Bootcamp orientation at the Computer Lab',
+    'Pair programming during problem solving',
+    'Standings board after round two',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[6], [
+    'The annual fest main entrance',
+    'Club recruitment stalls on the open grounds',
+    'Live band performance in the evening',
+    'Food stalls a walk down the quad',
+    'Crowd during the closing acts',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[7], [
+    'The curated display at the Art Gallery',
+    'Dedicated sections for each theme',
+    'Best landscape entry on the wall',
+    'Visitors at the photography viewing stands',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[8], [
+    'Building the first prototype at the hub',
+    'Line follower bot on its test track',
+    'Team calibrating the autonomous controller',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[9], [
+    'Culture Night stage glow before the show',
+    'Solo performance in the spotlight',
+    'Group choreography finale',
+    'The audience cheering after the last act',
+  ]),
+  ...buildPhotos(GALLERY_ALBUMS[10], [
+    'Morning competition heats on the field',
+    'March-past by the departments',
+    'Medal ceremony for the winners',
+    'Staff relay race highlight',
+  ]),
+];
+
+export const GALLERY_CATEGORIES = [
+  'All',
+  'Technical',
+  'Cultural',
+  'Sports',
+  'Workshops',
+  'Hackathons',
+  'Club Events',
+  'College Fest',
+  'Other',
+];
