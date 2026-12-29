@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
+import StudentProtectedRoute from './components/StudentProtectedRoute.jsx';
 
 // Public pages split out of the initial bundle
 const Home = lazy(() => import('./pages/Home.jsx'));
@@ -107,25 +108,27 @@ export default function App() {
         {/* Student Login (public, ungated) */}
         <Route path="/student/login" element={<StudentLoginPage />} />
 
-        {/* Public College Events Portal (open access) */}
-        <Route element={<><Navbar /><Outlet /><Footer /></>}>
-          <Route path="/" element={<Home />} />
-          <Route path="/campus-hub" element={<CampusHubPage />} />
-          <Route path="/events" element={<EventsPage />} />
-          <Route path="/events/:eventId" element={<EventDetailsPage />} />
-          <Route path="/clubs" element={<ClubsPage />} />
-          <Route path="/clubs/:clubId" element={<ClubDetailsPage />} />
-          <Route path="/announcements" element={<AnnouncementsPage />} />
-          <Route path="/announcements/:announcementId" element={<AnnouncementDetailsPage />} />
-          <Route path="/campus-updates" element={<CampusUpdatesPage />} />
-          <Route path="/campus-updates/:updateId" element={<CampusUpdateDetailsPage />} />
-          <Route path="/results" element={<ResultsPage />} />
-          <Route path="/results/:resultId" element={<ResultDetailsPage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/gallery/:galleryId" element={<GalleryAlbumPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<ComingSoon />} />
+        {/* Public College Events Portal (gated behind student login) */}
+        <Route element={<StudentProtectedRoute />}>
+          <Route element={<><Navbar /><Outlet /><Footer /></>}>
+            <Route path="/" element={<Home />} />
+            <Route path="/campus-hub" element={<CampusHubPage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/events/:eventId" element={<EventDetailsPage />} />
+            <Route path="/clubs" element={<ClubsPage />} />
+            <Route path="/clubs/:clubId" element={<ClubDetailsPage />} />
+            <Route path="/announcements" element={<AnnouncementsPage />} />
+            <Route path="/announcements/:announcementId" element={<AnnouncementDetailsPage />} />
+            <Route path="/campus-updates" element={<CampusUpdatesPage />} />
+            <Route path="/campus-updates/:updateId" element={<CampusUpdateDetailsPage />} />
+            <Route path="/results" element={<ResultsPage />} />
+            <Route path="/results/:resultId" element={<ResultDetailsPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/gallery/:galleryId" element={<GalleryAlbumPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<ComingSoon />} />
+          </Route>
         </Route>
       </Routes>
     </Suspense>
