@@ -159,6 +159,7 @@ export default function StudentLoginPage() {
                   inputMode="text"
                   autoComplete="off"
                   autoCapitalize="none"
+                  autoCorrect="off"
                   spellCheck={false}
                   value={hallTicket}
                   onChange={(e) => setHallTicket(e.target.value)}
