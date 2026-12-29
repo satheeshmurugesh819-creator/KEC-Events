@@ -158,12 +158,12 @@ export default function StudentLoginPage() {
                   type="text"
                   inputMode="text"
                   autoComplete="off"
-                  autoCapitalize="characters"
+                  autoCapitalize="none"
                   spellCheck={false}
                   value={hallTicket}
                   onChange={(e) => setHallTicket(e.target.value)}
                   placeholder="e.g. 21A51A0501"
-                  className={`${inputClass(Boolean(error))} uppercase tracking-wide`}
+                  className={inputClass(Boolean(error))}
                 />
               </div>
             </div>
